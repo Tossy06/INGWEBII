@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado de libros | Biblioteca API{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/listar.js') }}"></script>
+{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+    <span class="etiqueta">GET /libros</span>
+    <h1>Listado de libros</h1>
+    <p class="subtitulo">Los mismos datos que devuelve el endpoint, renderizados con Jinja.</p>
+</div>
+
+<div class="tarjeta">
+    <div class="barra-tabla">
+        <div class="buscador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="buscador" placeholder="Buscar por título o autor">
+        </div>
+        <span class="conteo" id="conteo">{{ libros|length }} libro{{ '' if libros|length == 1 else 's' }}</span>
+    </div>
+
+    {% if libros %}
+    <div class="tabla-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for libro in libros %}
+                <tr>
+                    <td><span class="id">{{ libro.id }}</span></td>
+                    <td>{{ libro.titulo }}</td>
+                    <td>{{ libro.autor }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="vacio" id="sin-resultados" hidden>
+        <p>Ningún libro coincide con la búsqueda</p>
+        <span>Prueba con otro título o autor.</span>
+    </div>
+    {% else %}
+    <div class="vacio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <p>Aún no hay libros registrados</p>
+        <span><a href="/crear">Crea el primero</a> desde el formulario.</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

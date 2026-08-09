@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | Biblioteca API{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+    <span class="etiqueta">Flask</span>
+    <h1>Gestión de libros</h1>
+    <p class="subtitulo">
+        API REST con blueprints para libros, productos y usuarios, más dos vistas
+        que consumen los endpoints de libros.
+    </p>
+</div>
+
+<ul class="accesos">
+    <li>
+        <a class="acceso" href="/crear">
+            <span class="acceso-icono">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+            </span>
+            <strong>Crear libro</strong>
+            <p>Registra un libro nuevo con título y autor.</p>
+            <span class="acceso-enlace">Abrir formulario &rarr;</span>
+        </a>
+    </li>
+    <li>
+        <a class="acceso" href="/listar">
+            <span class="acceso-icono">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+                </svg>
+            </span>
+            <strong>Listar libros</strong>
+            <p>Consulta los libros guardados y filtra por título o autor.</p>
+            <span class="acceso-enlace">Ver listado &rarr;</span>
+        </a>
+    </li>
+</ul>
+
+<h2 class="titulo-seccion">Endpoints disponibles</h2>
+<div class="endpoints">
+    <div class="endpoint">
+        <span class="metodo get">GET</span>
+        <span class="ruta">/libros</span>
+        <span>Lista todos los libros</span>
+    </div>
+    <div class="endpoint">
+        <span class="metodo post">POST</span>
+        <span class="ruta">/libros</span>
+        <span>Crea un libro</span>
+    </div>
+    <div class="endpoint">
+        <span class="metodo get">GET</span>
+        <span class="ruta">/libros/&lt;id&gt;</span>
+        <span>404 si no existe</span>
+    </div>
+    <div class="endpoint">
+        <span class="metodo get">GET</span>
+        <span class="ruta">/productos?page=&amp;limit=</span>
+        <span>Listado paginado</span>
+    </div>
+    <div class="endpoint">
+        <span class="metodo post">POST</span>
+        <span class="ruta">/usuarios</span>
+        <span>400 si el email es inválido</span>
+    </div>
+    <div class="endpoint">
+        <span class="metodo get">GET</span>
+        <span class="ruta">/usuarios/&lt;id&gt;</span>
+        <span>404 si no existe</span>
+    </div>
+</div>
+{% endblock %}

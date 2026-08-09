@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Gestion de libros{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+    <header class="barra">
+        <div class="barra-interior">
+            <a class="marca" href="/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Biblioteca API
+            </a>
+            <nav>
+                <a href="/" class="{{ 'activo' if request.path == '/' }}">Inicio</a>
+                <a href="/crear" class="{{ 'activo' if request.path == '/crear' }}">Crear</a>
+                <a href="/listar" class="{{ 'activo' if request.path == '/listar' }}">Listar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

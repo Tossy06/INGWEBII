@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}Crear libro | Biblioteca API{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/crear.js') }}"></script>
+{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+    <span class="etiqueta">POST /libros</span>
+    <h1>Crear libro</h1>
+    <p class="subtitulo">El formulario se envía a la API y la respuesta se muestra sin recargar la página.</p>
+</div>
+
+<div class="columnas">
+    <div class="tarjeta">
+        <div class="tarjeta-cuerpo">
+            <form id="form-libro" method="POST" action="/libros">
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Cien años de soledad" required>
+                </div>
+
+                <div class="campo">
+                    <label for="autor">Autor</label>
+                    <input type="text" id="autor" name="autor" placeholder="Gabriel García Márquez" required>
+                </div>
+
+                <div class="acciones">
+                    <button type="submit">Guardar libro</button>
+                    <span class="nota-accion">Ambos campos son obligatorios</span>
+                </div>
+
+                <p id="mensaje" class="mensaje" hidden></p>
+            </form>
+        </div>
+    </div>
+
+    <aside class="panel">
+        <h2>Cómo responde la API</h2>
+        <ul>
+            <li><code>201</code> con el libro creado, incluyendo el <code>id</code> asignado.</li>
+            <li>El <code>id</code> se calcula como el mayor existente más uno.</li>
+            <li>Los datos viven en memoria: se pierden al reiniciar el servidor.</li>
+        </ul>
+    </aside>
+</div>
+{% endblock %}
